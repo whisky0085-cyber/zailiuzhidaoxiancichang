@@ -1,0 +1,376 @@
+\documentclass[14pt, a4paper,twocolumn]{ctexart}
+\usepackage{amsmath, amsthm, amssymb, appendix, bm, graphicx, mathrsfs}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings} 
+\usepackage{xcolor} 
+\usepackage{subfigure}				%同时多个插图
+\usepackage{fontspec}
+\usepackage{asymptote}
+\usepackage{geometry}
+\usepackage{media9}
+\usepackage{multimedia}
+\geometry{a4paper,centering,scale=0.8}
+\usepackage{float}
+\usepackage{fancyhdr}%页眉页脚
+\usepackage{multicol}
+%\newfontfamily\monaco{Monaco}
+%\setmonofont[Mapping={}]{Monaco} %英文引号之类的正常显示，相当于设置英文字体\setsansfont{Monaco} %设置英文字体 Monaco, Consolas, Fantasque Sans Mono
+%\setmainfont{Monaco} %设置英文字体
+%\setCJKmainfont{方正兰亭黑简体} %中文字体设置
+%\setCJKsansfont{华康少女字体} %设置中文字体
+%\setCJKmonofont{华康少女字体} %设置中文字体
+
+
+\fancyhf{}%清除之前的页码格式
+\pagestyle{fancy}
+\cfoot{\thepage}%当前页
+
+% 全局设置
+\lstdefinestyle{myStyle}{
+	basicstyle=\ttfamily, % 字体类型为等距字体
+	basicstyle={\tiny},
+	numbers=left, % 显示行号在左侧
+	numbersep=5pt, % 行号与文本之间的间距
+	frame=single, % 单边框
+	framerule=0.4pt, % 边框线条宽度
+	rulecolor=\color{black}, % 边框线条颜色
+	xleftmargin=0em, % 左边空白区域大小
+	breaklines=true, % 长行换行
+	showspaces=false, % 不显示空格符
+	showtabs=false, % 不显示制表符
+	tabsize=1, % 制表符占位数
+	backgroundcolor=\color{yellow}
+}
+
+\lstset{style=myStyle}
+
+
+
+
+\title{\zihao{3}{\heiti 载流直导线周围磁场}}
+\author{吴嘉军}
+\date{\today}
+\linespread{1.5}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{example}[theorem]{例}
+\newtheorem{proposition}[theorem]{命题}
+\renewcommand{\abstractname}{\zihao{5}\heiti{摘要}}
+
+% 自定义section格式
+\usepackage{titlesec}
+\titleformat*{\section}{\zihao{4}\heiti}
+\titleformat*{\subsection}{\zihao{4}\kaishu}
+\titleformat*{\subsubsection}{\zihao{4}}
+
+\begin{document}
+	%\fontsize{14pt}{1.5\baselineskip}\selectfont
+	\maketitle
+	
+	\setcounter{page}{0}
+	\maketitle
+	\thispagestyle{empty}
+	
+	\begin{abstract}\zihao{5}\kaishu{
+		在中学阶段，会讲到两根平行载流直导线的相互作用。当两根平行直导线通有同向电流时，这两根导线会相互吸引，而当两根平行直导线通有异向电流时，这两根直导线会相互排斥。那这种吸引排斥的相互作用，背后必然是磁场之间的相互作用，该文从做图的角度作为切入口，分析磁场如何产生作用。}
+		\par{\zihao{5}\heiti 关键词：}毕奥-萨伐尔定律、载流直导线磁场、通电螺线管。
+	\end{abstract}
+	
+	\newpage
+	\pagenumbering{Roman}
+	\setcounter{page}{1}
+	\tableofcontents
+	\newpage
+	\setcounter{page}{1}
+	\pagenumbering{arabic}
+	
+	\section{两根平行载流直导线的相互作用}
+	
+		\subsection{安培力解释}
+		
+		在中学阶段，会讲到两根平行载流直导线的相互作用。当两根平行直导线通有同向电流时，这两根导线会相互吸引，而当两根平行直导线通有异向电流时，这两根直导线会相互排斥。那这种吸引排斥的相互作用，背后必然是磁场之间的相互作用。
+		
+		中学阶段为了解释这里的吸引和排除，是利用安培力来进行解释的。即：A和B两根平行直导线，A导线先产生磁场，B导线处于该磁场中，通过安培法则，来判断B导线所受的力。
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[scale=0.5]{figure/lianggenzhidaoxian}
+			\caption{两根平行载流直导线}
+			\label{两根平行载流直导线}
+		\end{figure}
+		
+		尽管可以得到与实验相同的结论，但是这样的解释是不完善的。
+		
+		载流导线A和B之间有相互作用，是通过磁场来传递的，当导线B通了电流，自然会对导线A的磁场产生影响，导线A原本的磁场分布就会发生改变。不能简单认为导线B就在导线A的磁场中，导线B应该是在导线A和导线B的共同磁场中。导线B受到斥力或者引力，本质上来讲 是：两根导线各自的磁场在发生相互作用带来的结果。
+		
+		因此，我们需要从根本上分析磁场之间的作用。这样即使有多根直导线，导线B既在导线A的磁场中，同时也在导线C的磁场中。他们之间的受力，也是可以分析出来的。
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[scale=0.5]{figure/sangenzhidao}
+			\caption{三根平行载流直导线}
+			\label{三根平行载流直导线}
+		\end{figure}
+		
+		\subsection{毕奥萨伐尔定律}
+			为了求出任意形状的线型电流周围磁场，我们可以将整个电流看作是由无数段微小的电流元组成的。每一个微小的电流元都会在外激发磁场，这一段电流元我们可以用矢量符号 进行表示。其中的 即为电流大小， 看作为电流的方向。任意形状的电流所激发的磁场，都是这些电流元激发的磁场的矢量和。
+			
+			比奥和萨伐尔做了相关与载流导线对磁极作用的实验，拉普拉斯分析了他们的实验结果，最终得到了电流元 在空间中任意一点 所激发的磁场 的大小关系式：
+			
+			\begin{equation}
+				dB=k\frac{Idlsin\alpha }{r^2} 
+			\end{equation}
+			
+			式子中只涉及到大小关系， 代表的是电流元 与空间中某个点 的距离， 中的 表示 与 之间的夹角（小于180°）。不难发现，上诉式子可以写成矢量式：
+			
+			\begin{equation}
+				d\overrightarrow{B}  =k\frac{Id\overrightarrow{l} \times \overrightarrow{e} _r }{r^2} =\frac{\mu _0}{4\pi }\frac{Id\overrightarrow{l} \times \overrightarrow{e} _r }{r^2}
+			\end{equation}
+			
+			上式即为比奥-萨伐尔定律。\cite{程守洙1982普通物理学}
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.5]{figure/biaosafaerdinglv}
+				\caption{毕奥萨伐尔定律}
+				\label{毕奥萨伐尔定律}
+			\end{figure}
+		
+
+		\subsection{载流长直导线的磁场}
+		
+						
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.5]{figure/dangenzhidaoxian}
+				\caption{单根载流直导线磁场}
+				\label{单根载流直导线磁场}
+			\end{figure}
+		
+			假设有一根长为L的载流直导线，其中电流为I，我们可以计算出距离这根长直导线周围的磁场的磁感应强度。
+			
+			由比奥萨伐尔定律可知，长直导线周围任意一点P的磁场大小方向可以表示为：
+			
+			\begin{equation}
+				d\overrightarrow{B} =\frac{\mu _0}{4\pi }\frac{Id\overrightarrow{l} \times \overrightarrow{e} _r }{r^2}
+			\end{equation}
+			
+			其中磁场的方向用$ \otimes $和$ \odot $表示垂直纸面向内和向外，满足右手螺旋定则（安培定则）。由于长直导线上的每一个电流元 对空间中的P点都会产生磁场 ，并且方向是一致的。所以可以求出整根导线L对P点产生的磁场强度：
+			
+			
+			\begin{equation}
+				\overrightarrow{B} =\int_{L}d\overrightarrow{B}=\frac{\mu _0}{4\pi }  \int_{L}\frac{Id\overrightarrow{l}\times \overrightarrow{e}_r }{r^2}
+			\end{equation}
+			
+			\begin{equation}
+				B=\frac{\mu _0}{4\pi } \int_{L}\frac{Idl\sin \alpha }{r^2} 
+			\end{equation}
+			
+			式子中有三个变量，$dl$ 、 $r$ 、 $\alpha$ 都会发生变化，所以需要将三个变量统一成一个变量。
+			
+			
+			\begin{equation}
+				\begin{split}
+					\sin \alpha = cos \beta \\
+					r = a\sec \beta\\
+					l = a\tan \beta\\
+					dl = a \sec^2\beta d \beta
+				\end{split}
+			\end{equation}
+			
+			所以5式可以写成：
+			
+			\begin{equation}
+				B=\frac{\mu _0}{4\pi } \int_{L}\frac{Idl\sin \alpha }{r^2} =\frac{\mu _0}{4\pi }\int_{\beta_1}^{\beta_2}\frac{I }{a}\cos \beta d\beta
+			\end{equation}
+			
+			积分可得：
+		
+			\begin{equation}
+				B=\frac{\mu _0I}{4\pi a} (\sin \beta_2 - \sin \beta_1)
+			\end{equation}
+		
+			由于该根直导线是无限长的，即$\beta_1=-\frac{\pi}{2}$ 以及 $\beta_2=\frac{\pi}{2}$。所以8式写成：
+			
+			\begin{equation}
+				B=\frac{\mu _0I}{4\pi a} (\sin \beta_2 - \sin \beta_1)=\frac{\mu _0I}{4\pi a}(1-(-1))=\frac{\mu _0I}{2\pi a}
+			\end{equation}
+			
+			式子中$a$代表的是研究的点到直导线的垂直距离。$\mu$和$\pi$都是常量。发现磁感应强度大小只是与$a$有关，所以直导线的磁场其实是一个个的同心圆，越靠近直导线的地方磁感应强度大，远离直导线的磁感应强度小。
+
+	\newpage
+	\section{多根平行载流直导线的磁场}
+		\subsection{单根载流直导线的磁场}
+		
+			结合毕奥萨伐尔定律，我们可以通过画图，做出各种情况的磁场分布。先从最简单的情况入手——单根载流直导线
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.5]{figure/1-1}
+				\caption{单根载流直导线的磁场}
+				\label{单根载流直导线的磁场}
+			\end{figure}
+			
+			单根直导线的磁场分布，磁感线是一个个的同心圆。
+			
+		\subsection{两根平行载流直导线的磁场}
+		
+			这里有两种情况，电流同向和电流异向，为了让研究问题的方便，我们假定电流大小是相同的。
+			
+			\subsubsection{电流同向}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.5]{figure/2-1}
+					\caption{两根直导线电流同向}
+					\label{两根直导线电流同向}
+				\end{figure}
+				
+				根据实验的结果可以知道，此时两根直导线会相互吸引。
+				
+			\subsubsection{电流反向}
+				
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.5]{figure/2-2}
+					\caption{两根直导线电流反向}
+					\label{两根直导线电流反向}
+				\end{figure}
+				
+				根据实验的结果可以知道，此时两根直导线会相互排斥。
+				
+				结合这两幅图，不难看出，导线之间会有的排斥和吸引。本质上就是磁场相互作用的结果。通过分析两图可以得出结论：
+				
+				{\color{red}a)	如果任意两根直导线，可以共同处于磁感线内部，则这两根直导线将会相互吸引。}
+				
+				{\color{red}b)	如果任意两根直导线，无法共同处于磁感线内部，则这两根直导线将会相互排斥。}
+				
+				我们可以把磁感线看作是有一个性质，总是希望保持着圆形的形状（即一根直导线的状态）。如果此时多了一根直导线，会对此时的磁场分布产生影响，使得磁感线发生扭曲变形，从而产生出相互作用力。
+				
+		\subsection{三根平行载流直导线的磁场}
+				
+			三根载流直导线也有两种情况，三根导线电流同向，或者存在一根导线电流与其他两根反向。
+			
+			\subsubsection{电流同向}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/3-1}
+					\caption{三根直导线电流同向}
+					\label{三根直导线电流同向}
+				\end{figure}
+			
+				由图不难看出，当三根导线电流方向一致时，三根载流直导线可以同时处于磁感线内部，由此判断，三根载流直导线会相互吸引。
+				
+			\subsubsection{电流反向}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/3-2}
+					\caption{三根直导线电流反向}
+					\label{三根直导线电流反向}
+				\end{figure}
+			
+				当三根导线中，有一根方向不同。其余两根导线可以处于相同的磁感线内，而第三根导线是无法在相同磁感线内的，所以下面的两根同向电流导线会相互吸引，而异向电流导线会被排斥，受到向上的力。
+				
+				
+		\subsection{四根平行载流直导线的磁场}
+			
+			四根载流直导线的情况就更为复杂，种类也比较多。我们分情况讨论：
+			
+			\subsubsection{四根直导线电流同向}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/4-1}
+					\caption{四根直导线电流同向}
+					\label{四根直导线电流同向}
+				\end{figure}
+			
+				四根直导线都可以处于相同的磁感线内，故四根直导线会相互吸引。
+			
+			\subsubsection{一根直导线电流反向}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/4-2}
+					\caption{一根直导线电流反向}
+					\label{一根直导线电流反向}
+				\end{figure}
+				
+				最下方的直导线，因为电流方向不同，该导线是无法融入到上方三根直导线的磁感线内部的。而上面的三根直导线，可以共同处于相同的磁感线内部，由此可以判断，上方三根直导线会相互吸引，而对最下方的直导线排斥。
+				
+				
+			\subsubsection{有两根直导线电流反向}
+			
+				因为总共有四根导线，两根反向其实还可以细分为两种，“对角反向”以及“对角同向”。
+				对角反向如图所示：
+				
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/4-3}
+					\caption{对角反向}
+					\label{对角反向}
+				\end{figure}
+				
+				上方图中展示的都是对角反向的情况，可以看到最上面的导线和最右边的导线电力方向相同。但是与左侧以及下面的导线电流方向相反。所以右侧和上方的导线可以处于共同的磁感线内，相互吸引，左侧导线与下方的导线可以共同处于共同的磁感线内，也可以相互吸引。
+				
+				但是有一根倾斜的线，将上方和右侧看作为一组，左侧和下方看作为一组，这两组是无法处于共同的磁感线内的，所以这两组会相互排斥。
+				
+				上图所示其实也就是通电螺线管\footnote{该通电螺线管倾斜放置，线圈匝数为两匝}的磁场分布。
+				
+				对角同向如图所示：
+				
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.4]{figure/4-4}
+					\caption{对角同向}
+					\label{对角同向}
+				\end{figure}
+				
+				四根直导线都是无法共同存在于相同磁感线内的。所以这四根直导线两两之间会相互排斥，互相远离。
+		
+		\subsection{通电螺线管}
+			有了前面关于直导线的磁场分布图，我们可以以此为基础，绘制出通电螺线管的磁场分布图。通电螺线管的磁场分布图，其实与两根直导线，反向电流所产生的磁场分布图是类似的(图7、图12)。
+			
+			通电螺线管的磁场分布与条形磁铁的磁场分布是类似的，我们可以通过研究通电螺线管的磁场分布特点，来研究条形磁铁的磁场。
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.6]{figure/5-1}
+				\caption{通电螺线管}
+				\label{通电螺线管}
+			\end{figure}
+			图14是图12的立体图。
+			\subsubsection{异名磁极相互吸引}
+			
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.6]{figure/5-2}
+					\caption{异名磁极相互吸引}
+					\label{异名磁极相互吸引}
+				\end{figure}
+				左边的通电螺线管与右边的通电螺线管，能够处于共同的磁感线内。由此可知，左右两个通电螺线管会相互吸引
+			\subsubsection{同名磁极相互排斥}
+				\begin{figure}[H]
+					\centering
+					\includegraphics[scale=0.6]{figure/5-3}
+					\caption{同名磁极相互排斥}
+					\label{同名磁极相互排斥}
+				\end{figure}
+			
+				左边通电螺线管和右边的通电螺线管，不能处于相同的磁感线内。由此可以判断，左右两侧的通电螺线管会相互排斥。
+
+	
+	\newpage
+	
+	\bibliography{cankaowenxian}
+	\begin{appendices}
+	\section{附录}
+	画图源码
+	\lstinputlisting[language=python]{figure/codes/1-1.py}
+	\end{appendices}
+
+\end{document}
